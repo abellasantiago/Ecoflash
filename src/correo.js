@@ -1,8 +1,8 @@
 const DESTINO = 'info@ecoflash.com.uy';
 
 /** Arma el enlace que abre el programa de correo con la consulta lista. */
-export function armarCorreo({ producto, diametro, nombre, correo, mensaje }) {
-  const medida = diametro ? `${diametro} mm` : '';
+export function armarCorreo({ producto, diametro, pulgadas, nombre, correo, mensaje }) {
+  const medida = pulgadas || (diametro ? `${diametro} mm` : '');
   const asunto = ['Consulta', producto, medida].filter(Boolean).join(' - ');
   const detalle = [
     producto && `Producto: ${producto}`,

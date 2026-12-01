@@ -1,6 +1,6 @@
 import '@fontsource-variable/archivo/wdth.css';
 import './estilos.css';
-import { MATERIALES, USOS } from './datos.js';
+import { MATERIALES, USOS, medida } from './datos.js';
 import { armarCorreo } from './correo.js';
 import { dibujarTritubo } from './tritubo.js';
 import { prepararValidacion, revisar, revisarTodo } from './validacion.js';
@@ -127,11 +127,14 @@ let escenaProducto = null;
 let materialActual = 'pvc';
 const diametros = Object.fromEntries(Object.entries(MATERIALES).map(([k, m]) => [k, m.inicial]));
 const numero = $('[data-visor-numero]');
+const unidad = $('[data-visor-unidad]');
 const visor = $('.visor');
 
 function mostrarMedida() {
   const d = diametros[materialActual];
-  numero.textContent = d;
+  const m = medida(materialActual, d);
+  numero.textContent = m.numero;
+  unidad.textContent = m.unidad;
   // La letra se ensancha con el diámetro: 62 para 20 mm, 125 para 400 mm.
   numero.style.setProperty('--ancho-letra', (62 + 63 * Math.sqrt((d - 20) / 380)).toFixed(1));
 }
@@ -148,9 +151,10 @@ for (const control of $$('[data-calibre]')) {
   const actualizar = () => {
     const d = lista[control.value];
     diametros[clave] = d;
-    salida.textContent = `${d} mm`;
-    consulta.textContent = `${base} de ${d} mm`;
-    control.setAttribute('aria-valuetext', `${nombre}, ${d} milímetros`);
+    const m = medida(clave, d);
+    salida.textContent = m.texto;
+    consulta.textContent = `${base} de ${m.texto}`;
+    control.setAttribute('aria-valuetext', `${nombre}, ${m.voz}`);
     control.style.setProperty('--lleno', `${(control.value / (lista.length - 1)) * 100}%`);
     escenaProducto?.diametro(clave, d);
     if (clave === materialActual) mostrarMedida();
@@ -308,22 +312,32 @@ const formulario = $('#formulario');
 const estado = $('.formulario__estado');
 const campoProducto = $('#f-producto');
 const campoDiametro = $('#f-diametro');
+const campoPulgadas = $('#f-pulgadas');
 
-// El diámetro se valida según el material elegido.
+// El diámetro se valida según el material elegido. El PPL se elige en pulgadas.
 function ajustarRango() {
-  const { min = 20, max = 400 } = MATERIALES[campoProducto.value] ?? {};
+  const { min = 20, max = 400, pulgadas } = MATERIALES[campoProducto.value] ?? {};
+  for (const [campo, usar] of [[campoDiametro, !pulgadas], [campoPulgadas, Boolean(pulgadas)]]) {
+    campo.closest('.campo').hidden = !usar;
+    // Un campo desactivado no se valida ni se envía.
+    campo.disabled = !usar;
+  }
   campoDiametro.min = min;
   campoDiametro.max = max;
   if (campoDiametro.value) revisar(campoDiametro);
 }
 campoProducto.addEventListener('change', ajustarRango);
+for (const n of MATERIALES.ppl.pulgadas) campoPulgadas.add(new Option(`${n}"`));
+ajustarRango();
 
 // Al consultar desde un producto, el formulario ya trae los datos cargados.
 $$('[data-consultar]').forEach((enlace) =>
   enlace.addEventListener('click', () => {
     const clave = enlace.dataset.consultar;
     campoProducto.value = clave;
-    campoDiametro.value = MATERIALES[clave] ? diametros[clave] : '';
+    const enPulgadas = Boolean(MATERIALES[clave]?.pulgadas);
+    campoDiametro.value = MATERIALES[clave] && !enPulgadas ? diametros[clave] : '';
+    campoPulgadas.value = enPulgadas ? medida(clave, diametros[clave]).texto : '';
     ajustarRango();
     revisar(campoDiametro);
   }),

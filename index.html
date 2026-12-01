@@ -101,7 +101,7 @@
       <div class="productos__cuerpo">
         <div class="visor" aria-hidden="true">
           <canvas class="visor__lienzo"></canvas>
-          <p class="visor__medida"><span data-visor-numero>200</span> <small>mm</small></p>
+          <p class="visor__medida"><span data-visor-numero>200</span> <small data-visor-unidad>mm</small></p>
         </div>
 
         <div class="materiales">
@@ -138,9 +138,9 @@
           </article>
 
           <article class="material" data-material="ppr" id="ppr">
-            <h3>Polipropileno</h3>
+            <h3>Polipropileno PPR</h3>
             <p class="material__rango">20 a 75 mm</p>
-            <p class="grande">PPR para las instalaciones internas de los hogares.</p>
+            <p class="grande">Para las instalaciones internas de los hogares.</p>
             <div class="calibre">
               <label for="d-ppr">Diámetro <output for="d-ppr" data-salida></output></label>
               <input id="d-ppr" type="range" step="1" data-calibre="ppr">
@@ -149,7 +149,22 @@
             <dl class="normas">
               <div><dt>UNIT-ISO 15874</dt><dd>Tuberías de polipropileno (PPR)</dd></div>
             </dl>
-            <a class="boton" href="#formulario" data-consultar="ppr">Consultar por polipropileno</a>
+            <a class="boton" href="#formulario" data-consultar="ppr">Consultar por PPR</a>
+          </article>
+
+          <article class="material" data-material="ppl" id="ppl">
+            <h3>Polipropileno PPL</h3>
+            <p class="material__rango">½" a 2"</p>
+            <p class="grande">Tubería roscada para agua fría y caliente.</p>
+            <div class="calibre">
+              <label for="d-ppl">Diámetro <output for="d-ppl" data-salida></output></label>
+              <input id="d-ppl" type="range" step="1" data-calibre="ppl">
+            </div>
+            <h4>Norma de fabricación</h4>
+            <dl class="normas">
+              <div><dt>UNIT 799</dt><dd>Tubos de polipropileno con unión por rosca para conducir fluidos a presión</dd></div>
+            </dl>
+            <a class="boton" href="#formulario" data-consultar="ppl">Consultar por PPL</a>
           </article>
         </div>
       </div>
@@ -188,20 +203,20 @@
         <figure class="esquema" data-esquema="aro">
           <svg viewBox="0 0 900 400" role="img" aria-label="Esquema en corte: la punta de un tubo entra en la campana de otro, que tiene un aro en su interior">
             <defs>
-              <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c95f2"/><stop offset=".45" stop-color="#1c5cc8"/><stop offset="1" stop-color="#1245a0"/></linearGradient>
-              <linearGradient id="dentro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2f70"/><stop offset=".5" stop-color="#2d66c4"/><stop offset="1" stop-color="#0c2f70"/></linearGradient>
+              <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbfa"/><stop offset=".45" stop-color="#e0e2e2"/><stop offset="1" stop-color="#babebf"/></linearGradient>
+              <linearGradient id="dentro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9da2a1"/><stop offset=".5" stop-color="#d2d6d5"/><stop offset="1" stop-color="#9da2a1"/></linearGradient>
             </defs>
             <path d="M420 92H530Q548 92 560 106L578 126Q584 132 594 132H960V268H594Q584 268 578 274L560 294Q548 308 530 308H420Z" fill="url(#dentro)"/>
             <g class="espiga">
               <rect x="-260" y="140" width="740" height="120" fill="url(#dentro)"/>
-              <path d="M-260 114H452L480 126V142H-260Z" fill="url(#pared)"/>
-              <path d="M-260 286H452L480 274V258H-260Z" fill="url(#pared)"/>
+              <path d="M-260 114H452L480 126V142H-260Z" fill="url(#pared)" stroke="#8f928f" stroke-width="2"/>
+              <path d="M-260 286H452L480 274V258H-260Z" fill="url(#pared)" stroke="#8f928f" stroke-width="2"/>
             </g>
             <path class="agua" d="M-100 200H1000"/>
             <path class="agua agua--2" d="M-100 172H1000"/>
             <path class="agua agua--2" d="M-100 228H1000"/>
-            <path d="M420 82H444Q452 82 456 72T472 60H500Q512 60 516 72T528 82H534Q552 82 564 95L582 112Q588 118 598 118H960V142H590Q578 142 570 134L552 117Q544 110 532 110H522Q514 110 510 100T498 88H474Q466 88 462 99T450 110H420Z" fill="url(#pared)"/>
-            <path d="M420 318H444Q452 318 456 328T472 340H500Q512 340 516 328T528 318H534Q552 318 564 305L582 288Q588 282 598 282H960V258H590Q578 258 570 266L552 283Q544 290 532 290H522Q514 290 510 300T498 312H474Q466 312 462 301T450 290H420Z" fill="url(#pared)"/>
+            <path d="M420 82H444Q452 82 456 72T472 60H500Q512 60 516 72T528 82H534Q552 82 564 95L582 112Q588 118 598 118H960V142H590Q578 142 570 134L552 117Q544 110 532 110H522Q514 110 510 100T498 88H474Q466 88 462 99T450 110H420Z" fill="url(#pared)" stroke="#8f928f" stroke-width="2"/>
+            <path d="M420 318H444Q452 318 456 328T472 340H500Q512 340 516 328T528 318H534Q552 318 564 305L582 288Q588 282 598 282H960V258H590Q578 258 570 266L552 283Q544 290 532 290H522Q514 290 510 300T498 312H474Q466 312 462 301T450 290H420Z" fill="url(#pared)" stroke="#8f928f" stroke-width="2"/>
             <g class="aro"><rect x="468" y="87" width="36" height="31" rx="14"/><rect x="468" y="282" width="36" height="31" rx="14"/></g>
           </svg>
           <figcaption>Esquema ilustrativo de la unión, en corte. El aro se ve en lima.</figcaption>
@@ -304,7 +319,8 @@
             <option value="">Todavía no lo sé</option>
             <option value="pvc">Tubería de PVC</option>
             <option value="pe">Tubería de polietileno</option>
-            <option value="ppr">Tubería de polipropileno (PPR)</option>
+            <option value="ppr">Polipropileno PPR</option>
+            <option value="ppl">Polipropileno PPL</option>
             <option value="accesorios">Accesorios</option>
             <option value="aro">PVC con aro integrado</option>
             <option value="tritubo">Tritubo para fibra óptica</option>
@@ -313,6 +329,12 @@
         <div class="campo campo--medio">
           <label for="f-diametro">Diámetro en mm (opcional)</label>
           <input id="f-diametro" name="diametro" type="number" inputmode="numeric" min="20" max="400">
+        </div>
+        <div class="campo campo--medio" hidden>
+          <label for="f-pulgadas">Diámetro (opcional)</label>
+          <select id="f-pulgadas" name="pulgadas" disabled>
+            <option value="">Todavía no lo sé</option>
+          </select>
         </div>
         <div class="campo campo--medio">
           <label for="f-nombre">Nombre</label>

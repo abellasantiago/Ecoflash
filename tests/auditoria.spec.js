@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { TAMANOS } from './recorrido.js';
+import { armarCorreo } from '../src/correo.js';
 
 const nombre = (t) => `${t.width}x${t.height}`;
 const TACTILES = TAMANOS.filter((t) => t.tactil);
@@ -225,6 +226,31 @@ test.describe('Llamados a la acción', () => {
     await expect(page.locator('#f-diametro')).toBeInViewport({ ratio: 1 });
   });
 
+  test('A4 el PPL se consulta en pulgadas y los demás en milímetros', async ({ page }) => {
+    await abrir(page);
+    await page.locator('#d-ppl').fill('3');
+    await expect(page.locator('#d-ppl')).toHaveAttribute('aria-valuetext', 'Polipropileno PPL, 1¼ pulgadas');
+    await expect(page.locator('[data-consultar="ppl"]')).toHaveText('Consultar por PPL de 1¼"');
+    await page.locator('[data-consultar="ppl"]').click();
+    await expect(page.locator('#f-producto')).toHaveValue('ppl');
+    await expect(page.locator('#f-pulgadas')).toHaveValue('1¼"');
+    await expect(page.locator('#f-diametro')).toBeHidden();
+    const datos = () => page.locator('#formulario').evaluate((f) => Object.fromEntries(new FormData(f)));
+    expect(await datos()).toMatchObject({ producto: 'ppl', pulgadas: '1¼"' });
+    expect(await datos()).not.toHaveProperty('diametro');
+    await page.locator('#f-producto').selectOption('pvc');
+    await expect(page.locator('#f-pulgadas')).toBeHidden();
+    await expect(page.locator('#f-diametro')).toBeVisible();
+    expect(await datos()).not.toHaveProperty('pulgadas');
+  });
+
+  test('A5 el correo lleva la medida con su unidad', () => {
+    const base = { producto: 'Tubo', nombre: 'Ana', correo: 'ana@ejemplo.test', mensaje: 'Hola' };
+    expect(decodeURIComponent(armarCorreo({ ...base, pulgadas: '1¼"' }))).toContain('Diámetro: 1¼"');
+    expect(decodeURIComponent(armarCorreo({ ...base, diametro: '110' }))).toContain('Diámetro: 110 mm');
+    expect(decodeURIComponent(armarCorreo(base))).not.toContain('Diámetro');
+  });
+
   test('A3 también en el celular se aclara que las imágenes son ilustrativas', async ({ page }) => {
     await abrir(page);
     const visibles = await page.getByText(/ilustrativ/i).evaluateAll((es) =>
@@ -265,6 +291,20 @@ test.describe('Formulario', () => {
     await expect(error(page, 'f-diametro')).toBeHidden();
   });
 
+  test('F7 un diámetro incorrecto que quedó oculto no frena la consulta', async ({ page }) => {
+    await abrir(page);
+    await page.locator('#f-diametro').fill('500');
+    await page.locator('#f-producto').selectOption('ppl');
+    await expect(page.locator('#f-diametro')).toBeHidden();
+    // Con los demás campos vacíos, el primer error tiene que ser el del nombre.
+    await page.locator('#formulario button').click();
+    await expect(page.locator('#f-nombre')).toBeFocused();
+    await expect(page.locator('#f-diametro')).not.toHaveAttribute('aria-invalid', 'true');
+    // Al volver a un producto en milímetros, el aviso tiene que reaparecer.
+    await page.locator('#f-producto').selectOption('pvc');
+    await expect(error(page, 'f-diametro')).toHaveText('Ingresá un número entero entre 32 y 400.');
+  });
+
   test('F3 al preparar el correo, la confirmación se distingue', async ({ page, browserName }) => {
     // Otros navegadores podrían abrir el programa de correo real.
     test.skip(browserName !== 'chromium', 'solo en Chromium');
@@ -288,12 +328,20 @@ test.describe('Formulario', () => {
       ctx.font = `${e.fontWeight} ${e.fontSize} "Archivo Variable"`;
       // 20 px: espacio mínimo para la flecha del selector.
       const libre = s.clientWidth - parseFloat(e.paddingLeft) - Math.max(parseFloat(e.paddingRight), 20);
-      const texto = ctx.measureText(s.options[0].textContent).width;
+      // PPR y PPL solo se distinguen por el final del texto.
+      const texto = Math.max(...['', 'ppr', 'ppl'].map((v) => ctx.measureText(s.querySelector(`[value="${v}"]`).textContent).width));
       if (texto > libre) salida.push(`al selector le faltan ${Math.ceil(texto - libre)} px`);
-      const columnas = new Set([...document.querySelectorAll('.campo')].map((c) => Math.round(c.getBoundingClientRect().left))).size;
-      if (columnas > 2) salida.push(`el formulario tiene ${columnas} columnas`);
-      const [a, b] = ['#f-producto', '#f-diametro'].map((q) => document.querySelector(q).getBoundingClientRect());
-      if (b.left > a.right && Math.abs(a.top - b.top) > 1) salida.push(`campos desalineados por ${Math.round(Math.abs(a.top - b.top))} px`);
+      // El PPL cambia el campo en milímetros por una lista en pulgadas.
+      for (const [producto, campo] of [['ppl', '#f-pulgadas'], ['', '#f-diametro']]) {
+        s.value = producto;
+        s.dispatchEvent(new Event('change', { bubbles: true }));
+        const visibles = [...document.querySelectorAll('.campo')].filter((c) => c.checkVisibility());
+        const columnas = new Set(visibles.map((c) => Math.round(c.getBoundingClientRect().left))).size;
+        if (columnas > 2) salida.push(`${campo}: el formulario tiene ${columnas} columnas`);
+        const [a, b] = ['#f-producto', campo].map((q) => document.querySelector(q).getBoundingClientRect());
+        if (!b.width) salida.push(`${campo} no se ve`);
+        if (b.left > a.right && Math.abs(a.top - b.top) > 1) salida.push(`${campo}: campos desalineados por ${Math.round(Math.abs(a.top - b.top))} px`);
+      }
       return salida;
     });
     expect(problemas).toEqual([]);
@@ -311,9 +359,13 @@ test.describe('Formulario', () => {
 
   test('F6 cada campo tiene etiqueta visible y el teclado adecuado', async ({ page }) => {
     await abrir(page);
-    const campos = await page.locator('#formulario :is(input, select, textarea)').evaluateAll((es) =>
-      es.map((e) => [e.id, e.labels.length === 1 && e.labels[0].checkVisibility()]));
-    expect(campos.filter(([, bien]) => !bien)).toEqual([]);
+    for (const [producto, campo] of [['ppl', 'f-pulgadas'], ['', 'f-diametro']]) {
+      await page.locator('#f-producto').selectOption(producto);
+      const campos = await page.locator('#formulario :is(input, select, textarea):visible').evaluateAll((es) =>
+        es.map((e) => [e.id, e.labels.length === 1 && e.labels[0].checkVisibility()]));
+      expect(campos.map(([id]) => id)).toContain(campo);
+      expect(campos.filter(([, bien]) => !bien)).toEqual([]);
+    }
     await expect(page.locator('#f-correo')).toHaveAttribute('type', 'email');
     await expect(page.locator('#f-diametro')).toHaveAttribute('inputmode', 'numeric');
   });

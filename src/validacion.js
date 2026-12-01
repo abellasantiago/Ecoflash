@@ -1,6 +1,7 @@
 function mensajeDe(campo) {
   const { valid, valueMissing, typeMismatch } = campo.validity;
-  if (valid) return '';
+  // Un campo desactivado está oculto: no puede tener errores.
+  if (valid || !campo.willValidate) return '';
   if (valueMissing) return campo.dataset.falta;
   if (typeMismatch) return 'Revisá el correo. Por ejemplo: nombre@empresa.com';
   return `Ingresá un número entero entre ${campo.min} y ${campo.max}.`;

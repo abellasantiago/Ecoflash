@@ -23,6 +23,7 @@ export const SECCIONES = [
   ['#productos', 0],
   ['#pvc', -0.45],
   ['#ppr', -0.45],
+  ['#ppl', -0.45],
   ['.accesorios', -0.3],
   ['#aplicaciones', 0],
   ['.corte', -0.1],

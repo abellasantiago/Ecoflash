@@ -3,9 +3,10 @@ import { DIAMETROS, MATERIALES } from '../datos.js';
 import { COLORES, geometriaTubo, conProfundidad, crearRenderer, crearCalidad, iluminarConEntorno, ajustarTamano, acercar, segundos, esLiviano } from './comun.js';
 
 const ASPECTO = {
-  pvc: { color: COLORES.azul, franjas: 0, rugosidad: 0.34 },
-  pe: { color: COLORES.pe, franjas: 1, rugosidad: 0.34 },
-  ppr: { color: COLORES.ppr, franjas: 0, rugosidad: 0.46 },
+  pvc: { color: COLORES.blanco, franjas: 0, linea: 0, rugosidad: 0.34 },
+  pe: { color: COLORES.pe, franjas: 1, linea: 0, rugosidad: 0.34 },
+  ppr: { color: COLORES.ppr, franjas: 0, linea: 1, rugosidad: 0.46 },
+  ppl: { color: COLORES.ppl, franjas: 0, linea: 0, rugosidad: 0.46 },
 };
 const LUZ_ENTORNO = 0.75;
 const ESCALA = 1.5 / 400; // radio en unidades por cada mm de diámetro
@@ -40,15 +41,18 @@ export async function crearProducto(canvas, { reducido = false }) {
   escena.add(conjunto);
 
   const franjas = { value: 0 };
+  const linea = { value: 0 };
   const colorMeta = new THREE.Color(ASPECTO.pvc.color);
-  const piezas = DIAMETROS.map((d) => {
+  // El PPL tiene sus propios tubos: otras medidas, rosca e interior claro.
+  const piezas = [...DIAMETROS, ...MATERIALES.ppl.diametros].map((d) => {
+    const esPpl = MATERIALES.ppl.diametros.includes(d);
     const r = d * ESCALA;
     const material = conProfundidad(
       new THREE.MeshStandardMaterial({ color: ASPECTO.pvc.color, roughness: 0.34 }),
-      { radio: r, caida: 0.75, fondoExterior: 0, franjas },
+      { radio: r, caida: 0.75, fondoExterior: 0, franjas, linea, interior: esPpl ? COLORES.pplInterior : null },
     );
     const malla = new THREE.Mesh(
-      geometriaTubo({ ro: r, ri: r * 0.918, largo: LARGO, segmentos: 96, bisel: r * 0.022 }),
+      geometriaTubo({ ro: r, ri: r * 0.918, largo: LARGO, segmentos: 96, bisel: r * 0.022, filetes: esPpl ? 6 : 0 }),
       material,
     );
     malla.castShadow = malla.receiveShadow = true;
@@ -70,8 +74,8 @@ export async function crearProducto(canvas, { reducido = false }) {
   const giro = { x: 0, y: 0 };
 
   function metas() {
-    const { min, max } = MATERIALES[clave];
-    const visibles = piezas.filter((p) => p.d >= min && p.d <= max);
+    const { diametros } = MATERIALES[clave];
+    const visibles = piezas.filter((p) => diametros.includes(p.d));
     const sel = visibles.findIndex((p) => p.d === elegido[clave]);
     const rMax = visibles.at(-1).r;
     const mayores = visibles.length - 1 - sel;
@@ -108,8 +112,10 @@ export async function crearProducto(canvas, { reducido = false }) {
     const a = ASPECTO[clave];
     rugosidad = acercar(rugosidad, a.rugosidad, 6 * k, dt);
     const f = acercar(franjas.value, a.franjas, 6 * k, dt);
-    movio += Math.abs(f - franjas.value);
+    const l = acercar(linea.value, a.linea, 6 * k, dt);
+    movio += Math.abs(f - franjas.value) + Math.abs(l - linea.value);
     franjas.value = f;
+    linea.value = l;
 
     const nuevoFoco = acercar(foco, rMax, 3.6 * k, dt);
     const nuevoCentro = acercar(centroZ, frente * 0.35, 4 * k, dt);

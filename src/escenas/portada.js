@@ -7,7 +7,7 @@ const FONDO_CENTRO = -0.95;
 const LUZ_ENTORNO = 0.5;
 const FOV = 34;
 const TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-const PARED = { azul: 0.86, gris: 0.9, pe: 0.84, ppr: 0.72 };
+const PARED = { blanco: 0.91, gris: 0.9, azul: 0.86, pe: 0.84, ppr: 0.72, ppl: 0.72 };
 
 const salidaSuave = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
@@ -44,7 +44,7 @@ export async function crearPortada(canvas, { bocaPx, reducido = false }) {
       });
     const material = conProfundidad(
       new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: clave === 'pe' ? 0.32 : 0.36 }),
-      { caida: 1.15, fondoExterior: 0.85 },
+      { caida: 1.15, fondoExterior: 0.85, interior: clave === 'ppl' ? COLORES.pplInterior : null },
     );
     const malla = new THREE.InstancedMesh(
       geometriaTubo({ ri, largo: 5, segmentos: liviano ? 36 : 48, bisel: 0.035 }),

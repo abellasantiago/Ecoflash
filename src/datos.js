@@ -7,8 +7,24 @@ const entre = (min, max) => DIAMETROS.filter((d) => d >= min && d <= max);
 export const MATERIALES = {
   pvc: { nombre: 'PVC', min: 32, max: 400, inicial: 200, diametros: entre(32, 400) },
   pe: { nombre: 'Polietileno', min: 20, max: 400, inicial: 110, diametros: entre(20, 400) },
-  ppr: { nombre: 'Polipropileno', min: 20, max: 75, inicial: 40, diametros: entre(20, 75) },
+  ppr: { nombre: 'Polipropileno PPR', min: 20, max: 75, inicial: 40, diametros: entre(20, 75) },
+  // El PPL se vende en pulgadas. Los milímetros son el diámetro de la rosca BSP,
+  // solo para dibujar los tubos en proporción: no se muestran.
+  ppl: {
+    nombre: 'Polipropileno PPL',
+    inicial: 26.4,
+    diametros: [21, 26.4, 33.2, 41.9, 47.8, 59.6],
+    pulgadas: ['½', '¾', '1', '1¼', '1½', '2'],
+  },
 };
+
+/** Cómo se escribe y se lee en voz alta una medida de un material. */
+export function medida(clave, d) {
+  const { diametros, pulgadas } = MATERIALES[clave];
+  if (!pulgadas) return { numero: String(d), unidad: 'mm', texto: `${d} mm`, voz: `${d} milímetros` };
+  const n = pulgadas[diametros.indexOf(d)];
+  return { numero: `${n}"`, unidad: '', texto: `${n}"`, voz: `${n} ${d > 33.2 ? 'pulgadas' : 'pulgada'}` };
+}
 
 // `region` es el encuadre del dibujo en pantallas angostas: [x, y, ancho, alto].
 export const USOS = {

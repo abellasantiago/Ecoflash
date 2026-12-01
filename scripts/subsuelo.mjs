@@ -2,16 +2,19 @@
 // Uso: npm run subsuelo
 import { writeFile } from 'node:fs/promises';
 
+// Los tubos usan los colores de docs/diseno.md, ajustados para que se vean sobre la tierra.
 const C = {
-  azul: '#2F6FDB',
-  azulLuz: '#8DB6FF',
-  gris: '#9AA5AB',
-  grisLuz: '#D5DCDF',
+  azul: '#2B84CF', // PVC a presión UNIT 215
+  azulLuz: '#A5D2F7',
+  blanco: '#C6CBCB', // PVC de saneamiento
+  blancoLuz: '#F3F5F4',
+  gris: '#9FB0C6', // PVC UNIT 206
+  grisLuz: '#DCE6F3',
   lima: '#B4DB2A',
   naranja: '#F2913D',
   pe: '#0A1210',
-  ppr: '#1F9A4C',
-  pprLuz: '#8BE0A8',
+  ppr: '#468449',
+  pprLuz: '#A3CFA4',
   hondo: '#06341E',
 };
 const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
@@ -24,7 +27,7 @@ const tramo = (d, ancho, color, luz, flujo = '#fff') => `
 
 // El polietileno es negro: lleva un borde claro para verse sobre la tierra.
 const tramoPe = (d, ancho) =>
-  `<path d="${d}" stroke="#A9C9B6" stroke-width="${ancho + 3}"/>${tramo(d, ancho, C.pe, '#4D93FF', '#E3EEFF')}`;
+  `<path d="${d}" stroke="#A9C9B6" stroke-width="${ancho + 3}"/>${tramo(d, ancho, C.pe, '#3F95D6', '#E3EEFF')}`;
 
 const red = (id, contenido) =>
   `<g class="red" data-red="${id}" fill="none" stroke-linecap="round" stroke-linejoin="round">${contenido}</g>`;
@@ -144,9 +147,9 @@ ${piedras}
 
 <!-- Redes -->
 ${red('saneamiento', `
-  ${tramo('M330 437V640q0 34 34 37L560 692', 22, C.gris, C.grisLuz)}
-  ${tramo('M-600 640 1080 742', 44, C.gris, C.grisLuz)}
-  <circle cx="1080" cy="742" r="25" fill="${C.grisLuz}" stroke="${C.gris}" stroke-width="8"/>
+  ${tramo('M330 437V640q0 34 34 37L560 692', 22, C.blanco, C.blancoLuz, '#5F7480')}
+  ${tramo('M-600 640 1080 742', 44, C.blanco, C.blancoLuz, '#5F7480')}
+  <circle cx="1080" cy="742" r="25" fill="${C.blancoLuz}" stroke="${C.blanco}" stroke-width="8"/>
   <circle cx="1080" cy="742" r="13" fill="#0A1A12"/>`)}
 ${red('agua', `
   ${tramo('M-600 548H1080', 24, C.azul, C.azulLuz)}

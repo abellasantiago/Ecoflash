@@ -75,8 +75,9 @@ for (const d of [75, 63, 50, 40, 32, 25, 20]) {
 }
 
 // 3. Los materiales se agrupan por zonas, como en un depósito, y respetan sus rangos:
-//    PVC 32 a 400, PE 20 a 400, PPR 20 a 75.
-const tipos = ['azul', 'gris', 'pe', 'azul', 'ppr', 'azul', 'gris', 'pe', 'azul', 'azul', 'gris', 'pe', 'azul', 'ppr'];
+//    PVC blanco 32 a 400, gris 32 a 200 y azul 32 a 315, PE 20 a 400, PPR 20 a 75
+//    y PPL hasta 63 (se vende en pulgadas, hasta 2", unos 60 mm por fuera).
+const tipos = ['pe', 'gris', 'gris', 'pe', 'ppl', 'azul', 'blanco', 'gris', 'blanco', 'azul', 'gris', 'pe', 'blanco', 'ppr'];
 const zonas = tipos.map((m, i) => {
   const ang = (i / tipos.length) * Math.PI * 2 + azar() * 0.5;
   const R = 1.3 + azar() * 1.9;
@@ -88,9 +89,12 @@ for (const t of tubos) {
     const q = Math.hypot(z.x - t.x, z.y - t.y);
     return q < a.q ? { q, m: z.m } : a;
   }, { q: Infinity }).m;
-  if (t.relleno && t.d <= 75 && azar() < 0.42) m = 'ppr';
-  if (m === 'ppr' && t.d > 75) m = 'azul';
-  if ((m === 'azul' || m === 'gris') && t.d < 32) m = azar() < 0.5 ? 'pe' : 'ppr';
+  if (t.relleno && t.d <= 75 && azar() < 0.6) m = azar() < 0.5 ? 'ppr' : 'ppl';
+  if (m === 'ppl' && t.d > 63) m = 'blanco';
+  if (m === 'ppr' && t.d > 75) m = 'blanco';
+  if (m === 'gris' && t.d > 200) m = 'blanco';
+  if (m === 'azul' && t.d > 315) m = 'blanco';
+  if (['blanco', 'gris', 'azul'].includes(m) && t.d < 32) m = ['pe', 'ppr', 'ppl'][Math.floor(azar() * 3)];
   t.m = m;
 }
 

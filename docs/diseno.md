@@ -19,10 +19,26 @@
 | Verde acción | `#007A30` | Botones y enlaces, con mejor contraste |
 | Lima Ecoflash | `#96BD0D` | Detalles y estados activos |
 | Verde profundo | `#06341E` | Textos y fondos oscuros |
-| Azul tubo | `#1C5CC8` | Tubos de PVC, inspirado en la foto. En el corte del suelo es más claro (`#2F6FDB`) para que resalte sobre la tierra |
+| Azul | `#1C5CC8` | Foco del teclado y agua del esquema del aro |
 | Niebla | `#E6F0EA` | Fondo de la sección de productos |
 | Noche | `#04140C` | Pie y fondo de la portada |
 | Claro | `#CFE3D7` | Textos secundarios sobre verde oscuro |
+
+### Colores de los tubos
+
+Salen de fotos de referencia. Son una guía visual: dependen de la luz de cada foto y no son colores técnicos.
+
+| Tubo | Foto, tono medio | Dónde se usa |
+|---|---|---|
+| PVC blanco cálido | `#BDB9B0` | Producto PVC y portada |
+| PVC de saneamiento, blanco grisáceo | `#BABEBF` | Saneamiento y esquema del aro. En la portada se usa el blanco cálido |
+| PVC UNIT 206, gris azulado | `#A8B6C7` a `#BFCFE6` | Portada y desagües del edificio |
+| PVC a presión UNIT 215, azul | `#1169AF` | Portada, suministro de agua y agua del edificio |
+| PPR, verde con una línea blanca | `#468449` | Producto PPR, portada (sin la línea) e instalaciones internas |
+| PPL, marrón rojizo con interior claro | `#A4554A` | Producto PPL, con rosca en la punta, y portada |
+| PE, negro con franjas azules | `#161E24` a `#2C2D2E`, franjas `#3481BB` | Producto polietileno, portada (sin las franjas) y agro |
+
+En el 3D, la luz cambia los colores. Por eso los de `COLORES` (`src/escenas/comun.js`) pueden ser distintos a los de la tabla. En el corte del suelo, algunos son más claros para que se vean sobre la tierra.
 
 Las variables están al comienzo de `src/estilos.css`. Si un color o un radio se repite, tiene que ser una variable: lo controla el test V1.
 
