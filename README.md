@@ -88,6 +88,15 @@ Vite permite una sola vista previa del proyecto a la vez.
 
 El mensaje del formulario admite hasta 1.000 caracteres, porque algunos programas de correo no abren enlaces muy largos. Ese límite se puede revisar cuando se conecte un servicio de envío.
 
+## Publicar en GitHub Pages
+
+Con el repositorio público, cada push a `main` compila y publica el sitio con `.github/workflows/publicar.yml`. Si el repositorio es privado, no publica nada.
+
+La primera vez, en GitHub:
+
+1. En **Settings → Pages → Build and deployment → Source**, elegí **GitHub Actions**.
+2. En **Actions → Publicar en GitHub Pages**, tocá **Run workflow**.
+
 ## Antes de publicar el sitio oficial
 
 - [ ] Conectar el formulario a un servicio de envío. Por ahora abre el programa de correo del visitante. Al hacerlo, cambiá también el `action` del formulario en `index.html`.
