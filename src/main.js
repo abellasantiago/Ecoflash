@@ -34,6 +34,49 @@ document.addEventListener('click', (ev) => {
   if (!ev.target.closest('.cabecera')) mostrarMenu(false);
 });
 
+/* ---------- Títulos: aparecen palabra por palabra ---------- */
+function partirTitulo(h) {
+  h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+  let n = 0;
+  const palabras = (texto, destino) => {
+    // Solo se corta en espacios comunes: los espacios duros ("10 años") mantienen unido lo que va junto.
+    for (const palabra of texto.split(/ +/).filter(Boolean)) {
+      const caja = document.createElement('span');
+      caja.className = 'pal';
+      caja.setAttribute('aria-hidden', 'true');
+      const interior = document.createElement('span');
+      interior.className = 'pal__i';
+      interior.style.setProperty('--i', n++);
+      interior.textContent = palabra;
+      caja.append(interior);
+      destino.append(caja, ' ');
+    }
+  };
+  for (const nodo of [...h.childNodes]) {
+    if (nodo.nodeType === Node.TEXT_NODE) {
+      const trozo = document.createDocumentFragment();
+      palabras(nodo.textContent.replace(/[\n\t\r]+/g, ' '), trozo);
+      nodo.replaceWith(trozo);
+    } else {
+      const copia = nodo.cloneNode(false);
+      palabras(nodo.textContent, copia);
+      nodo.replaceWith(copia);
+    }
+  }
+}
+if (!reducido) {
+  const titulos = $$('main h2');
+  titulos.forEach(partirTitulo);
+  const entrada = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('visto');
+      entrada.unobserve(e.target);
+    }
+  }, { threshold: 0.45, rootMargin: '0px 0px -8% 0px' });
+  titulos.forEach((h) => { h.classList.add('por-palabras'); entrada.observe(h); });
+}
+
 const cabecera = $('.cabecera');
 cabecera.addEventListener('focusout', (ev) => {
   if (ev.relatedTarget && !cabecera.contains(ev.relatedTarget)) mostrarMenu(false);

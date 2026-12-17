@@ -50,6 +50,11 @@ h1, h2, h3 { font-variation-settings: 'wdth' var(--ancho-letra, 112); text-wrap:
 h2 { font-size: var(--t-xl); font-weight: 640; line-height: 0.98; letter-spacing: -0.035em; }
 h3 { font-size: var(--t-l); font-weight: 620; line-height: 1.02; letter-spacing: -0.03em; }
 p { max-width: 62ch; text-wrap: pretty; }
+/* Títulos que aparecen palabra por palabra (los arma main.js). */
+.pal { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.05em 0.16em; margin: -0.12em -0.05em -0.16em; }
+.pal__i { display: inline-block; transform: translateY(115%) rotate(6deg); transform-origin: 0 100%; opacity: 0; filter: blur(8px); transition: transform 1.05s var(--salida), opacity 0.6s ease, filter 0.9s ease; transition-delay: calc(var(--i) * 70ms); }
+.visto .pal__i { transform: none; opacity: 1; filter: none; }
+
 .grande { font-size: var(--t-m); line-height: 1.38; letter-spacing: -0.012em; }
 
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 6px; }
