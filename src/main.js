@@ -5,7 +5,6 @@ import { armarCorreo } from './correo.js';
 import { dibujarTritubo } from './tritubo.js';
 import { prepararValidacion, revisar, revisarTodo } from './validacion.js';
 import subsuelo from './subsuelo.svg?raw';
-import { iniciarEfectos } from './efectos.js';
 
 const $ = (s, desde = document) => desde.querySelector(s);
 const $$ = (s, desde = document) => [...desde.querySelectorAll(s)];
@@ -307,9 +306,6 @@ const alternar = (boton, esquema, [apagado, encendido]) =>
 $('.tritubo').innerHTML = dibujarTritubo();
 alternar($('[data-unir]'), $('[data-esquema="aro"]'), ['Unir los tubos', 'Separar los tubos']);
 alternar($('[data-fibra]'), $('[data-esquema="tritubo"]'), ['Pasar la fibra', 'Retirar la fibra']);
-
-/* ---------- Movimiento e interacción ---------- */
-iniciarEfectos();
 
 /* ---------- Contacto ---------- */
 const formulario = $('#formulario');

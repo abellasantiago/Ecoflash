@@ -32,14 +32,7 @@
   }
   </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>
-    // "anima" oculta lo que aparece al bajar. Si los efectos no cargan, se quita.
-    document.documentElement.classList.add('js');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('anima');
-      setTimeout(function () { if (!window.efectosListos) document.documentElement.classList.remove('anima'); }, 4000);
-    }
-  </script>
+  <script>document.documentElement.classList.add('js')</script>
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>
@@ -52,7 +45,7 @@
     <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">
       <span class="cabecera__menu-texto">Menú</span>
     </button>
-    <nav class="cabecera__nav" id="menu" aria-label="Principal" data-lenis-prevent>
+    <nav class="cabecera__nav" id="menu" aria-label="Principal">
       <a href="#empresa">Empresa</a>
       <a href="#productos">Productos</a>
       <a href="#aplicaciones">Aplicaciones</a>
@@ -74,7 +67,6 @@
             <a class="boton" href="#contacto">Pedir cotización</a>
           </div>
         </div>
-        <p class="portada__pista" aria-hidden="true"><span>Deslizá para entrar</span></p>
       </div>
     </section>
 
@@ -98,20 +90,7 @@
           <img src="/img/tubos-atardecer-638.webp" srcset="/img/tubos-atardecer-400.webp 400w, /img/tubos-atardecer-638.webp 638w" sizes="(max-width: 900px) 46vw, 24vw" width="638" height="1117" loading="lazy" decoding="async" alt="Hilera de tubos con gotas de agua al atardecer">
         </picture>
       </div>
-      <ul class="cifras" aria-label="Ecoflash en números">
-        <li><span class="cifras__numero"><span data-cifra="10">10</span><small>+</small></span> <span class="cifras__texto">años de trayectoria</span></li>
-        <li><span class="cifras__numero"><span data-cifra="400">400</span><small>mm</small></span> <span class="cifras__texto">de diámetro máximo</span></li>
-        <li><span class="cifras__numero"><span data-cifra="4">4</span></span> <span class="cifras__texto">líneas de tubería: PVC, PE, PPR y PPL</span></li>
-        <li><span class="cifras__numero"><span data-cifra="6">6</span></span> <span class="cifras__texto">normas UNIT de fabricación</span></li>
-      </ul>
     </section>
-
-    <div class="cinta" aria-hidden="true">
-      <div class="cinta__pista">
-        <div><span>Agua potable</span><i></i><span class="cinta__hueco">Saneamiento</span><i></i><span>Agro</span><i></i><span class="cinta__hueco">Construcción</span><i></i><span>Telecomunicaciones</span><i></i><span class="cinta__hueco">Conductos eléctricos</span><i></i></div>
-        <div><span>Agua potable</span><i></i><span class="cinta__hueco">Saneamiento</span><i></i><span>Agro</span><i></i><span class="cinta__hueco">Construcción</span><i></i><span>Telecomunicaciones</span><i></i><span class="cinta__hueco">Conductos eléctricos</span><i></i></div>
-      </div>
-    </div>
 
     <section class="productos" id="productos" aria-labelledby="productos-t">
       <header class="productos__intro">
@@ -376,12 +355,9 @@
   </main>
 
   <footer class="pie">
-    <div class="pie__lema" aria-hidden="true"><span>Soluciones</span> <span>que fluyen</span></div>
-    <div class="pie__fila">
-      <img src="/img/logo-blanco.webp" width="414" height="95" loading="lazy" alt="Ecoflash">
-      <p>© <span data-anio>2026</span> Ecoflash S.A. Todos los derechos reservados.</p>
-      <a href="#inicio">Volver arriba</a>
-    </div>
+    <img src="/img/logo-blanco.webp" width="414" height="95" loading="lazy" alt="Ecoflash">
+    <p>© <span data-anio>2026</span> Ecoflash S.A. Todos los derechos reservados.</p>
+    <a href="#inicio">Volver arriba</a>
   </footer>
 </body>
 </html>

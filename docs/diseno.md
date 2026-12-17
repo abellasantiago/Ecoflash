@@ -76,20 +76,6 @@ Contacto
 
 Los textos van alineados a la izquierda. Solo la portada va centrada, porque el título está dentro del tubo.
 
-## Movimiento
-
-Vive en `src/efectos.js`. Solo anima `transform`, `opacity` y `clip-path`, y cada efecto se detiene cuando sale de la pantalla.
-
-- **Desplazamiento con inercia** (Lenis), solo con mouse. Los enlaces internos viajan con la misma curva y después llevan el foco al destino.
-- **Títulos palabra por palabra:** cada palabra sube desde una ranura, como el agua que sale de un tubo. El resto entra escalonado.
-- **Fotos:** las cápsulas se abren desde abajo, se inclinan hacia el cursor y tienen paralaje. La foto de calidad se descubre de izquierda a derecha.
-- **Portada:** los tubos cercanos al cursor avanzan, giran la boca hacia él y rebotan como un resorte. Un clic manda una onda que recorre la pila. Los que tocan el aro central se mueven poco para no taparlo. Se usa el cursor del sistema.
-- **Botones magnéticos:** siguen un poco al cursor. Los enlaces con forma de botón llevan una flecha que avanza.
-- **Cifras:** cuentan al aparecer y, como en el visor, la letra se ensancha a medida que crece el número.
-- **Cinta de usos:** se acelera con la velocidad del desplazamiento y cambia de sentido al subir. Los separadores son la "O" del logo.
-- **Progreso:** un aro que se llena con el recorrido. Sirve para volver arriba.
-- **Pie:** el lema se llena de lima a medida que aparece.
-
 ## Qué evité
 
-Fondo crema con letra serif, negro con verde flúor, tarjetas redondeadas iguales, etiquetas en mayúscula arriba de cada título, numeración decorativa, carruseles automáticos y pantallas de carga.
+Fondo crema con letra serif, negro con verde flúor, tarjetas redondeadas iguales, etiquetas en mayúscula arriba de cada título, numeración decorativa y animaciones repetidas en cada sección.

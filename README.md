@@ -38,7 +38,6 @@ No abras `index.html` ni `dist/index.html` con doble clic: el sitio necesita un 
 | `src/estilos.css` | Diseño |
 | `src/datos.js` | Materiales, diámetros y usos |
 | `src/main.js` | Interacciones |
-| `src/efectos.js` | Movimiento: desplazamiento con inercia, apariciones, botones magnéticos, paralaje, cifras, cinta y progreso |
 | `src/correo.js` | Armado del correo de consulta |
 | `src/validacion.js` | Mensajes de error del formulario |
 | `src/tritubo.js` | Dibujo del tritubo |
@@ -84,9 +83,7 @@ Vite permite una sola vista previa del proyecto a la vez.
 |---|---|
 | No hay 3D o falla la placa de video | La portada muestra una foto, y el visor, un anillo del color del material. Si la placa se recupera, vuelve el 3D |
 | El equipo no llega a un movimiento fluido | Baja la resolución del 3D. Si eso no ayuda, la restaura |
-| La persona pidió menos movimiento | No hay entrada al tubo, inercia ni animaciones |
-| Pantalla táctil | Desplazamiento nativo, sin botón de progreso |
-| Los efectos no cargan | A los 4 segundos se muestra todo el contenido igual |
+| La persona pidió menos movimiento | No hay entrada al tubo ni animaciones |
 | JavaScript está desactivado | Se ven los textos y se ocultan los controles que no funcionarían. El formulario usa el programa de correo |
 
 El mensaje del formulario admite hasta 1.000 caracteres, porque algunos programas de correo no abren enlaces muy largos. Ese límite se puede revisar cuando se conecte un servicio de envío.
